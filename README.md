@@ -1,55 +1,80 @@
-# VoxForge — AI Voice Agent Development & Deployment Platform
+# VoxForge
 
-Complete platform to **create, configure, test, deploy, and manage** browser-based AI voice agents (Studio Lite LLP AI Intern Assignment).
+**AI Voice Agent Development & Deployment Platform**
 
-Inspired by platforms like Dograh: agents listen (STT), reason (LLM + RAG + tools), and speak (TTS) with real-time turn-taking, VAD, and barge-in.
+Studio Lite LLP — AI Intern Assignment (`padmanaban-q2`)
+
+VoxForge is a full-stack platform to **create, configure, test, publish, and monitor** browser-based AI voice agents. Agents listen (STT), reason (LLM + RAG + tools), and speak (TTS) with client-side VAD, turn-taking, and barge-in.
+
+Inspired by platforms like [Dograh](https://dograh.com), built as a complete product — not a thin UI over a third-party voice API.
+
+---
 
 ## Demo video
 
-Walkthrough of landing → auth → agent setup → knowledge/tools → playground → publish → analytics (~2 min, with spoken explanation):
-
-**[▶ Watch demo (`docs/demo/voxforge-demo.mp4`)](docs/demo/voxforge-demo.mp4)**
-
-<video src="docs/demo/voxforge-demo.mp4" controls width="100%"></video>
+~2 minute narrated walkthrough: landing → auth → agent setup → knowledge/tools → playground → publish → analytics.
 
 <p align="center">
-  <img src="docs/screenshots/landing.png" alt="VoxForge landing" width="48%" />
-  <img src="docs/screenshots/playground.png" alt="Voice playground" width="48%" />
-</p>
-<p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="48%" />
-  <img src="docs/screenshots/analytics.png" alt="Analytics" width="48%" />
+  <a href="https://github.com/Padmanaban29072004/padmanaban-q2/blob/main/docs/demo/voxforge-demo.mp4">
+    <img src="docs/screenshots/demo-preview.gif" alt="VoxForge demo preview — click for full narrated MP4" width="720" />
+  </a>
 </p>
 
-Regenerate the video anytime:
+<p align="center">
+  <b><a href="https://github.com/Padmanaban29072004/padmanaban-q2/blob/main/docs/demo/voxforge-demo.mp4">▶ Play full narrated demo (MP4)</a></b>
+  &nbsp;·&nbsp;
+  <a href="docs/demo/voxforge-demo.mp4">Download video</a>
+  &nbsp;·&nbsp;
+  <a href="docs/demo-video.md">Storyboard</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="32%" />
+  <img src="docs/screenshots/playground.png" alt="Playground" width="32%" />
+  <img src="docs/screenshots/analytics.png" alt="Analytics" width="32%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/agent-config.png" alt="Agent config" width="32%" />
+  <img src="docs/screenshots/public-agent.png" alt="Published agent" width="32%" />
+</p>
+
+Regenerate the demo anytime:
 
 ```bash
 python docs/demo/generate_demo_video.py
 ```
 
+---
+
 ## Features
 
 | Module | Capability |
 |--------|------------|
-| Agent management | CRUD, prompts, personality, model/voice settings |
-| LLM integration | OpenAI (default), configurable models & temperature |
-| Speech (STT/TTS) | Whisper transcription + OpenAI TTS voices |
-| Real-time voice | Browser mic, VAD, push-to-talk, barge-in, bounded HTTP voice turns |
-| Knowledge / RAG | PDF/DOCX/TXT upload, chunking, embeddings, retrieval |
-| Tools | Builtin tools + confirmation for sensitive actions |
-| Playground | Live transcript, debug latency, confirm tools |
-| Deploy | Publish public page at `/a/{slug}` |
-| Analytics | Sessions, messages, latency, errors, history |
-| Security | JWT auth, encrypted credential storage, Docker deploy |
+| **Agent management** | Create, edit, delete agents — name, personality, system prompt, model & voice |
+| **LLM integration** | OpenAI by default; configurable model & temperature; conversation context |
+| **Speech (STT / TTS)** | Whisper transcription + OpenAI TTS voices |
+| **Real-time voice** | Browser mic, VAD, push-to-talk, barge-in, bounded HTTP voice turns |
+| **Knowledge / RAG** | PDF / DOCX / TXT upload, chunking, embeddings, retrieval |
+| **Tools** | Builtin tools + confirmation flow for sensitive actions |
+| **Playground** | Live transcript, latency debug, tool confirmation before publish |
+| **Deploy** | Publish a public page at `/a/{slug}` |
+| **Analytics** | Sessions, messages, latency, errors, conversation history |
+| **Security** | JWT auth, encrypted credential storage, Docker deployment |
 
-## Stack
+---
 
-- **Frontend:** Next.js 15 + TypeScript + Tailwind
-- **Backend:** FastAPI + SQLAlchemy async
-- **Database:** PostgreSQL
-- **Cache:** Redis
-- **Realtime:** HTTP multipart audio turns with client-side VAD and local barge-in
-- **AI:** OpenAI Whisper / Chat / TTS / Embeddings
+## Tech stack
+
+| Layer | Technology |
+|-------|------------|
+| Frontend | Next.js 15, TypeScript, Tailwind CSS |
+| Backend | FastAPI, SQLAlchemy (async) |
+| Database | PostgreSQL (SQLite supported for local demos) |
+| Cache | Redis (local in-memory fallback in development) |
+| Voice turns | HTTP multipart audio + client VAD / barge-in |
+| AI | OpenAI Whisper / Chat / TTS / Embeddings |
+
+---
 
 ## Quick start (Docker)
 
@@ -68,32 +93,56 @@ docker compose up --build
 
 3. Open:
 
-- Frontend: http://localhost:3000  
-- API docs: http://localhost:8000/docs  
-- Health: http://localhost:8000/api/health  
+| Service | URL |
+|---------|-----|
+| Frontend | http://localhost:3000 |
+| API docs | http://localhost:8000/docs |
+| Health | http://localhost:8000/api/health |
 
-## Local development
+---
+
+## Local development (no Docker)
 
 ### Backend
 
 ```bash
 cd backend
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+# source .venv/bin/activate
+
 pip install -r requirements.txt
+```
 
-# Option A — Postgres + Redis via Docker
-docker compose up -d db redis
-# set DATABASE_URL=postgresql+asyncpg://voiceagent:voiceagent@localhost:5432/voiceagent
+Use SQLite (simplest) by keeping the default in `.env`:
 
-# Option B — SQLite (no Docker required for API)
-# set DATABASE_URL=sqlite+aiosqlite:///./voiceagent.db
+```env
+DATABASE_URL=sqlite+aiosqlite:///./voiceagent.db
+APP_ENV=development
+```
 
+Then:
+
+```bash
 cd backend
 python scripts/bootstrap_db.py
 python -m alembic upgrade head
 uvicorn app.main:app --reload --port 8000
+```
+
+Optional: run Postgres + Redis only via Docker, then set:
+
+```env
+DATABASE_URL=postgresql+asyncpg://voiceagent:voiceagent@localhost:5432/voiceagent
+REDIS_URL=redis://localhost:6379/0
+```
+
+```bash
+docker compose up -d db redis
 ```
 
 ### Frontend
@@ -101,9 +150,10 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 cd frontend
 npm install
-# optional: set NEXT_PUBLIC_API_URL / NEXT_PUBLIC_WS_URL
 npm run dev
 ```
+
+Frontend: http://localhost:3000 · API: http://localhost:8000
 
 ### Tests
 
@@ -112,53 +162,102 @@ cd backend
 pytest -q
 ```
 
+---
+
 ## Environment variables
 
-See [`.env.example`](.env.example).
+Copy [`.env.example`](.env.example) → `.env`. Important keys:
 
 | Variable | Purpose |
 |----------|---------|
-| `SECRET_KEY` | JWT signing |
-| `ENCRYPTION_KEY` | Fernet key material for stored API credentials |
-| `DATABASE_URL` | Async SQLAlchemy URL (`postgresql+asyncpg://...`) |
-| `REDIS_URL` | Redis connection |
+| `SECRET_KEY` | JWT signing secret |
+| `ENCRYPTION_KEY` | Fernet material for stored API credentials |
+| `DATABASE_URL` | Async SQLAlchemy URL |
+| `REDIS_URL` | Redis connection (optional in development) |
 | `OPENAI_API_KEY` | STT / LLM / TTS / embeddings |
-| `CORS_ORIGINS` | Comma-separated allowed origins |
+| `CORS_ORIGINS` | Comma-separated allowed frontend origins |
 
-## Usage flow
+---
 
-1. Register at `/register`
-2. Create an agent under **Agents**
-3. Upload knowledge docs and attach tools
-4. Open **Playground** — speak or type
-5. **Publish** the agent → share `/a/{slug}`
-6. Review **Analytics** for sessions and latency
+## How to use the product
+
+1. Register at `/register` and sign in
+2. Create an agent under **Agents** (prompt, personality, model, voice)
+3. Upload knowledge documents and attach tools
+4. Open **Playground** — speak or type; review transcript & latency
+5. **Publish** the agent and share `/a/{slug}`
+6. Review **Analytics** for sessions, latency, and history
+
+---
+
+## Architecture
+
+```text
+Browser (Next.js)
+   │  REST + JWT
+   │  HTTP multipart voice turns
+   ▼
+FastAPI
+   ├── PostgreSQL  (agents, KB, transcripts, analytics)
+   ├── Redis       (rate limits, session locks — optional locally)
+   └── OpenAI      (Whisper / Chat / TTS / Embeddings)
+```
+
+Voice turn flow: **mic → VAD → STT → RAG → LLM (+ tools) → TTS → playback**, with confirmation for sensitive tools and local barge-in on the client.
+
+More detail: [docs/architecture.md](docs/architecture.md)
+
+---
 
 ## Repository layout
 
-```
-├── backend/           # FastAPI app
-├── frontend/          # Next.js app
+```text
+├── backend/              # FastAPI app, Alembic, tests
+├── frontend/             # Next.js studio + public agent pages
 ├── docs/
-│   ├── demo/          # Demo MP4 + frame generator
-│   └── screenshots/   # README preview images
+│   ├── demo/             # Narrated MP4 + frame generator
+│   ├── screenshots/      # README preview images
+│   ├── architecture.md
+│   ├── rnd.md
+│   ├── testing-eval.md
+│   └── deployment.md
 ├── docker-compose.yml
 ├── .env.example
 └── README.md
 ```
 
+---
+
 ## Documentation
 
-- [R&D document](docs/rnd.md)
-- [Architecture](docs/architecture.md)
-- [Testing & evaluation](docs/testing-eval.md)
-- [Demo video notes](docs/demo-video.md)
-- [Deployment details](docs/deployment.md)
+| Doc | Contents |
+|-----|----------|
+| [R&D document](docs/rnd.md) | Problem, competitors, design decisions |
+| [Architecture](docs/architecture.md) | Components, voice sequence, routes |
+| [Testing & evaluation](docs/testing-eval.md) | Tests and AI eval notes |
+| [Demo video notes](docs/demo-video.md) | Storyboard and regenerate steps |
+| [Deployment](docs/deployment.md) | Docker and production notes |
 
-## GitHub submission name
+---
 
-Rename / publish the repository as `StudentName-Q2` per assignment requirements (replace `StudentName` with your name).
+## Assignment compliance
+
+| Requirement | Status |
+|-------------|--------|
+| Public repo named `StudentName-Q2` | `padmanaban-q2` |
+| Agent CRUD + configuration | ✅ |
+| STT / LLM / TTS voice loop | ✅ |
+| Browser voice + VAD / barge-in | ✅ |
+| Knowledge base + RAG | ✅ |
+| Tools + sensitive confirmation | ✅ |
+| Playground + publish `/a/{slug}` | ✅ |
+| Analytics dashboard | ✅ |
+| Auth + encrypted credentials | ✅ |
+| Docker deployment | ✅ |
+| Tests + R&D + demo video | ✅ |
+
+---
 
 ## License
 
-Assignment / educational use.
+Assignment / educational use — Studio Lite LLP AI Intern Project.
