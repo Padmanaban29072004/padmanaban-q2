@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f3f6f4;
+  --panel: #ffffff;
+  --panel-2: #eef3f0;
+  --ink: #14201b;
+  --muted: #5b6b63;
+  --line: #d5e0da;
+  --accent: #0f766e;
+  --accent-soft: #d7f3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: Sora, "IBM Plex Sans", sans-serif;
+}
+
+.atmosphere {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(15, 118, 110, 0.18), transparent 60%),
+    radial-gradient(700px 400px at 90% 0%, rgba(20, 32, 27, 0.08), transparent 55%),
+    linear-gradient(180deg, #f7faf8 0%, #eef3f0 100%);
+  z-index: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.55s ease-out both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(15, 118, 110, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0);
+  }
+}
+
+.listening-pulse {
+  animation: pulse-ring 1.4s infinite;
+}
